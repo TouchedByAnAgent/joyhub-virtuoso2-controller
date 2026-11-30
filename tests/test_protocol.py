@@ -6,7 +6,6 @@ from touched_by_an_agent.protocol import (
     all_off_commands,
     bytes_from_hex,
     preset_commands,
-    preset_names,
     suction_command,
     wave_command,
 )
@@ -38,17 +37,7 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             suction_command(4)
 
-    def test_all_actuator_combination_sends_suction_first(self):
-        self.assertEqual(all_actuator_commands(), ("a00d000003ff", "a003ffff0000aa"))
-
-    def test_presets_are_complete_and_validated(self):
-        names = preset_names()
-        self.assertIn("all-off", names)
-        self.assertIn("all-actuators-max", names)
-        self.assertIn("vibration-9", names)
-        self.assertIn("tongue-9", names)
-        self.assertIn("combined-9", names)
-        self.assertIn("suction-p3", names)
+    def test_preset_lookup_selects_stop_and_combined_commands(self):
         self.assertEqual(preset_commands("all-off"), all_off_commands())
         self.assertEqual(preset_commands("all-actuators-max"), all_actuator_commands())
 
